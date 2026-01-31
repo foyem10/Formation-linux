@@ -1,0 +1,446 @@
+
+       sudo apt update                             #mise a jour des depots#
+  
+  sudo apt upgrade                            #mise a jour des parquets#               
+  
+   shutdown 17:49                                 #etteindre la marchine a 17h 49#
+   
+   seq 1 12                                #afficher la sequence de nombre allant de 1 a 12#
+  
+   seq  1 2 12                                # afficher la sequence de nombre allant de 1 a 12 par pars de 2#  
+  
+   touch liste.txt                   #cree le fichier liste.txt#
+  
+   who|sort>utilisateur.log                        #afficher les utilisateurs connectes,les tries et rediriger dans le fichier utilisateur.log#  
+  
+   head -n 5 emploi.pl                                 #afficher les 5 premieres lignes du fichier emploi.pl#
+  
+    open /etc/passwd                     #ouvri le fichier /etc/passwd a partir de l'editeur par defaut du systeme#
+  
+   cat bash_user.txt              #voir le contenu du fichier bash_user.txt#
+  
+    ls|grep "e"|sort|> fichier.txt    #afficher les ligne contenant 'e' dans le retour de la commande ls,les trie et rediriger dans le fichier fichier.txt#
+  
+    whoami                               #afficher le nom de l'utilisateur#
+  
+   pdw                         #afficher le chemin d'acces du repertoire courant#
+  
+    ls -l|tr -s " " ","|cut -d "," -f 1|sort >list_permi.txt    #remplacer les sequences d'espaces par les vigules dans le retour de la commande 'ls -l' ,recuperer la premiere colonne en prenant comme delimiteur la virgule ,les trie et rediriger dans le fichier list_permi.txt#
+  
+  [-f tmp.txt]
+   
+   [ -e tmp.txt ]
+  
+    [ -d tmp.txt ]
+  
+  head -10 emploi.pl   # cette commande renvoie les dix premieres lignes du fichier emploi.pl#
+  
+   whatis id        # la commande whatis renvoie le role d'une commande#
+  
+   whereis id       #la commande whereis renvoie les chemins d'acces des fichiers dans lesquelles la commande id se trouve
+  
+  who             #la commande who renvoie les utilisateurs connectes#
+ 
+    wc -l emploi.pl
+    
+    wc -w emploi.pl           #compter le nombre de mot du fichier emploie.pl#
+   
+   wc -c emploi.pl           #compter le nombre de caractere du fichier emploie.pl#
+   
+   ls -l|grep -E "^d" cut -d "," -f 9    #afficher les lignes commancant par "d" dans le retour de la commande 'ls -l'(l'option -E de la commande grep permet de prendre en compte les caracteres speciaux)#
+  
+ ls -l|sort > list_permi.txt                          #affiche le contenu du repertoire courant avec plus de detaille,tri et redirige dans le fichier list_permi.txt#
+  
+
+  ls -l|tr -s " " ","|cut -d "," -f 1,16|sort >list_permi.txt   #remplacer les sequences d'espaces par les virgule dans le retour de la commande 'ls -l' ,recuperer les colonnes 1 et 16 ,les tries et rediriger dans le fichier list_permi.txt # 
+  
+  echo $?        #renvoie le code de retour de la dernier commmande executer,generalement 0 ou 1 en cas d'execution correcte et 127 dans le cas contraire#
+  
+  history             #affiche l'historique des differents commande tapes#
+  
+  man history        #manuelle d'utilisation de la commande history#
+  
+  ls > f1.txt; who > f2.txt          #rediriger le contenu de la comande ls dans le fichier f1.txt    et celui de la commande who dans le fichier f2.txt#
+ 
+  diff  f1.txt f2.txt                 #compare les fichiers f1.txt et f2.txt#  
+  
+    whoami                 #affiche le nom de l'utilisateur#
+  
+  date                   #affiche la date#
+  
+   alias mesinfos=whoami                #un alias permet de renommer une commande uniquement dans une session du schell(cette commande renomme mesinfos en whoami) #
+  
+    alias mesinfos="(pwd;date) > infos.log"                 #cette commande cree un alias qui retourne le chemin d'acces du repertoire courant et la date puir redirige son contenu  dans le fichier infos.log# 
+ 
+    rm infos.log                                 #supprime le fichier infos.log#
+  
+    cat /etc/passwd |tr -s ":"","/etc/password     # ramplacer les ':' par ';' dans l'affichage du contenu du fichier /etc/passswd #           
+  
+  cat /etc/passwd | tr -s ":"","      # remplacer les ':' par ',' dans l'Afficharge du contenu du fichier /etc/passwd #
+ 
+  cat /etc/passwd | tr -s ":" ","|cut -d "," -f 1                      # afficher chaque users du fichier /etc/passwd sur une ligne ( l'option -d de la commande cut  permet 									 			de preciser le delimiteur l'option -f la colonne donc on s'interesse  #
+  
+   cat /etc/passwd | tr -s ":" ","|cut -d "," -f 1| tr -s "\n" ","            # afficher les users du fichier /etc/passwd successivement separer par les virgule#
+ 
+ find . -name 'c*'           #trouver les fichiers commancant par 'c' depuis le repertoire courant#          
+ 
+ find . -name '*.c'        #trouver les fichiers terminant par '.c'#
+ 
+ find . -name '[ml]*[ak]'    #trouver les fichiers commmancant par 'm' ou 'l' et se terminant par 'a' ou 'k' depuis le repertoire courant#
+ 
+ find -name '[ae]*'        #les fichiers commancant par 'a' ou 'e'#
+ 
+  find . -name '????'                #trouver les fichiers ayant 4 caracterers en ce deplacant depuis le repertoire courant#
+ 
+ find . -name [Aa]???[ch]          #trouver les fichiers commmancant par a ou A et se terminant par c ou h ayant 4 caracteres en ce deplacant depuis le repertoire courant#
+ 
+ find . -name [Aa]???[ch]|cut -d "/" -f2      #trouver les fichiers commmancant par a ou A et se terminant par c ou h ayant 4 caracteres en ce deplacant depuis le repertoire courant prendre la deuxieme colonne du retour de le commande find en prennant commme delimiteur /  #        
+ 
+ find . -name [Aa]???[ch]|cut -d "/" -f2 |uniq -c       # la commmande uniq -c affiche les ligne sans doublons avec leur nombre d'occurence #
+ 
+  wc -l rockyou.txt           # compter le nombre de ligne  du contenu du fichier rockyou.txt(l'option -c pour compter le nombre de caractere et -w pour les mots) #
+
+ mkdir linux         # cree le dossier linux#
+ 
+ cd ..                  #se deplacer vers le repertoirer precedent#
+ 
+ 
+                       ################################################ compresser et archiver un contenue ####################################
+ 
+   tar -cvf archive.tar large.png rockyou.txt            #cree l'archive archive.tar ayant les fichier large.png et rockyou.txt#  
+ 
+ tar -xf archive.tar            #extraire le contenu de l'archive l'option -x pour l'extration et -f pour preciser le nom de l'archive#
+ 
+  zip archive.zip rockyou.txt large.png         # creation d'un fichier zipper ou compresser contenant 2 fichiers(rockyou.txt et large.png) #
+ 
+ du -h archive.zip                                 #affiche la taille du fichier zipper#
+ 
+ unzip archive.zip                                  #extraire le contenu du fichier zipper#
+ 
+  zip archive.zip tpe sad376.odt                        # creer un fichier zipper contenant le fichier tpe sad376.odt#
+ 
+   zip -0 archive.zip rockyou.txt                       # premier niveau du premieur mode de la compression#
+ 
+  zip -1 archive.zip rockyou.txt              # deuxieme niveau du premier mode dela compression#
+  
+  zip -9 archive.zip rockyou.txt             # trosieme niveau du premier mode dela compression#
+  
+  rm archive.zip                            #suppression du fichier archive.zip#
+ 
+   zip -Z bzip2 archive.zip rockyou.txt       #deuxieme mode de compression( <zip -Z bzip2> precision du deuxieme mode de la compression)#
+ 
+ zip -Z bzip2 -e archive rockyou.txt         #deuxieme mode de compression  avec un mot de passe#
+
+  zip -Z bzip2 -e archive rockyou.txt         #deuxieme mode de compression  avec un mot de passe#
+ 
+ unzip archive.zip        #extraire le contenu du fichier zipper#
+ 
+  tar -cvf archive.tar rockyou.txt         #creer une archive #
+ 
+ gzip archive.tar                       #compresser ou zipper une archive#
+ 
+  gunzip archive.tar.gz                 # dezipper l'archive c'est t'a dire enlever l'extension '.gz'#
+ 
+   man tar|grep gzip                   # s'interesser au ligne contenant gzip dans le manuel d'utilisation de tar# 
+ 
+   history >> commande.txt     # ajouter le resultat de la commande history dans le contenu du fichier commande.txt#
+       history > commande.txt        # ecraser le contenu du fichier commande.txt par le resultat de la commande history#
+ 
+    NB:
+        commnde pour demarrer  les services de xampp (Apache, MySQL et ProFTPD) (FTP) si activé :     sudo /opt/lampp/lampp start
+        commande pour arrete tous les service de xampp:       sudo /opt/lampp/lampp stop  
+        
+        
+        
+        commande pour mettre son localhost en ligne: ssh -R 80:localhost:8000 localhost.run
+ 
+ 
+                                    ########################### les editeurs ,les processus et les signeaux###################################
+                                    
+ le fichiers /etc/nanorc contient les fichiers de configuration de l'editeur nano.la modification de ce fichiers conserne tous les utilisateur.si l'on souhaite modifier pour un utilisateur particulier,il suffit d'aller dans le repertoire personnel,ouvrir le fichier .nanorc en utilisant nano( nano .nanorc).par exemple pour l'utilisation de la sourie il suffit de tape "set mouse" et enregistre dans le fichier .nanorc.
+ Pour l'activation de la souris pour l'ouverture d'un fichier par nano on utilise l'option "-m"
+    
+ 
+ ps     #commande pour visualiser les prossecus#
+ 
+ ps -aux        # l'option "-a" pour lister tous les prossecus ,l'option "-u" pour lister les utilisaters et l'option "-x" pour lever les restriction# 
+                   dans la colonne stat du resultat de la commande ps -aux 'S' signifie  que le prossecus est en attente,'T' signifie que le prossecus est arrete,
+                   'z' signifi que le prossecus est a l 'etat zombi, 'I' prossecus inactif, '<' signifie que le prossecus a une grande priorite,'R' signifie que le prossecus est      en cour dexcution #
+                   
+                  
+ top            # la commande top permet de visualiser les prossecus de maniere dynamique#      
+ 
+ nohup firefox       #permet de detacher un prossecus(firefox) d'un terminal#
+ 
+ echo $$         # commande pour afficher le PID du shell courant#
+ 
+ echo $!         # PID du dernier prossecus en arriere plan #
+ 
+ jobs            # la commande jobs liste les prossecus en arriere plan#
+ 
+ jobs -p           # liste le pid des processus en arriere plan#
+ 
+ xeyes &       #execute la commande xeyes en arriere plan# 
+ 
+ kill        #### la commande kill permet d'envoyer un signal a un prossecus#
+ 
+ kill -l           # cette commmande affiche les differents type de signale#
+ 
+ kill -19 13255      #commande permettant de stoper un prossecus#
+ 
+ kill -9 -1    #commande pour tuer tous les prossecus actifs#
+ 
+ sleep 5;kill -l     #cette commande permet d'attendre 5 secondes avant d'exercuter la commande "kill -l"
+  
+  
+  ################################################################## planification des taches###################################################################################
+  
+  la commmande "at" permet de planiffier une tache 
+  
+                   exemple de planification d'une tache:
+  at 10:55
+warning: commands will be executed using /bin/sh
+at Fri Jul 25 10:55:00 2025
+at> mkdir /home/foyem-yvan/Bureau/toto
+at> cat /home/foyem-yvan/Bureau/infos.log >> /home/foyem-yvan/Bureau/de.txt
+at> <EOT>
+job 4 at Fri Jul 25 10:55:00 2025
+
+#le contenu du fichier infos.log sera copier dans le fichier de.txt a 10h ,ctrl+d pour quitter#
+  
+la planification peux se faire aussi en fonction de l'heure, du jour,mois et annee
+example:  at HH:MM mm/dd/yyyy
+
+atq                           #la commande atq permet de lister les tache planifier#
+
+atrm numero                      # la commande atrm suivi du numero de la tache permet de supprimer une tache planifier#
+
+sudo date moisjourheureminuteannee        #commande pour mettre l'heure et la date actuelle: mois,jour,heure,minute,annee#
+
+pour lancer une musique il faut au prealable installer la commande mplayer, puir tape mplayer suivie du chemin d'acces absolu vers la musique, tape  q pour quitter lors de l'execution dans le terminal.
+
+
+
+sudo adduser toto     #commande pour ajouter l'utilisateur toto#
+
+sudo deluser toto      #commande pour supprimer l'utilisateur toto
+
+rm -r                  #suppression d'un dosssier#
+
+nmtui                   #commande pour consulter ses differents connexions wifi#
+ 
+ 
+  NB:  le nom d'un site d'hebergement "hostinger". ngrok permet de partage mon localhost
+
+
+whois google.com              #la commande whois permet de voie les informations sur un nom de domaine#
+        
+      sudo ufw default deny incoming               #commande permettant de bloquer toute les communication entrante#
+       
+       sudo ufw default allow outgoing         #commande permettant d'autoriser tous les communication sortante#
+       
+       sudo ufw deny out http;sudo ufw deny out https            #commande permettant de bloquer l'access a internet#
+       
+       sudo ufw delete deny out http;sudo ufw delete deny out http            #commmande permettant de remettre l'acces a internet#
+       
+
+          ##############################################################  programmation shell ##################################################################  
+       
+    
+#! /bin/bash
+
+#l'option -n de la commande echo empeche le retour a la ligne
+#echo -n "je suis informaticien "
+
+#variable contenant le retour d'une commande
+#somme=`ls`
+#echo "$somme"
+
+#lecture d'une variable
+#read -p "entrer un nombre " a
+#echo "$a"
+
+# $#: affiche le nombre de parametre
+# $0: afffiche le nom du fichier
+# ${x}: affiche le paramettre x
+# $*: affiche tous les parametre en une chaine
+# $@: affiche tous les parametre un par un
+# $1 a $9: arametre 1 a 9
+
+#la commande let permet d'effectuer des operation numerique
+#a=15
+#b=5
+#let somme=a+b
+#echo "$somme"
+
+
+#la commande unset permet de desalouer de l'espace memoire
+# unset somme
+
+
+#operateur arithmetique : +,-,%,/,*,**(puissanse)
+#affectation : =,+=,-=,/=,%=,
+#comparaison pour les nombre 
+# -lt:<
+# -gt:>
+# -le:<=
+# -ge:>=
+# -eq:==
+# -ne:!=
+
+#comparaison logique
+# &&:et
+# ||:et
+# !:not
+
+#comparaison pour les chaines de caracteres
+# =:egalite
+# !=:difference
+# -z:chaine vide
+# -n:chaine non vide 
+
+#operateur sur les fichiers
+# -e:l'existence d'un fichier ou repertoire
+# -z:fichier vide
+
+
+# algorithme pour verifier la pariete d'un nombre
+#read -p "entrer un nombre " a
+#let n=a%2
+#if [ $n -eq 0  ]
+#then
+#echo "$a est paire"
+#else
+#echo "$a est impaire"
+#fi
+
+
+#verifier la validiter d'une chaine de caractere,la chaine de caractere doit avoir 5 caracteres,la premiere en majuscule 
+#read -p "entrer un mot  " mot
+#tem=`echo "$mot"|grep -oE '^[A-Z].{3}[a-z]$'`
+#if [ "$mot" = "$tem" ] 
+#then
+#echo "chaine valide "
+#else
+#echo " chaine invalide"
+#fi
+
+
+#case $1 in 
+#"--help")
+# echo "voici l'aide de cette commande";;
+#"-l")
+#   ls;;
+#*)
+# echo "ereur" 
+#esac
+
+
+#algorithme qui affiche les nombre entiers naturel strictement positif allant de 1 a n
+#read -p "entrer un nombre" nb
+#i=1
+#while [ $i -le $nb ] 
+#do
+# echo "$i"
+# let i=i+1
+#done
+
+#read -p "entrer un nombre" nb
+#for i in `seq 1 $nb`  
+#do
+# echo "$i"
+#done
+
+
+
+#table de multiplication
+#read -p "entrer la base de l'intervalle " a
+#read -p "entrer la limite de l'intervalle " b
+#read -p "entrer votre nombre" n
+#while [ "$a" -le "$b" ]
+#do
+#	for i in `seq 1 $n`
+#	do	let re=a*i
+#		echo "$a"×"$i"="$re"
+#	done
+#	let a=a+1
+#	echo  "  "	
+#done
+
+
+#declaration des constantes
+#declare -r moi="henri"
+
+
+#algo pour supprimer les processus en arriere plan
+#for i in `jobs -p`
+#do
+#kill -kill $i
+#sleep
+#done
+
+#algo pour un compte a rebout
+#read -p "entrer un nombre  " n
+#i=$n
+#while [ $i -gt 0 ]
+#do
+#echo -ne "decompte:$i \r"
+#sleep 1
+#let i=i-1
+#done 
+
+
+#longueur d'une chaine de caractere
+#ch="mon amie"
+#l=${#ch}
+#echo "la longeurde la chaine est $l "
+
+
+#mettre un motif en majucule 
+#ch="mon petit"
+#l=${ch^^[m]}
+#echo "$l"
+
+#mettre un motif en minuscule
+#ch="Mon petit"
+#l=${ch,,[M]}
+#echo "$l"
+
+#extraitre un mot
+#ch="je suis un informaticien"
+#cut=${ch:0:7}
+#echo "$cut"
+
+#declaration des tableaux
+#declare -a tab=(1 3 5 34 23 23)
+#echo ${tab[@]}
+
+#tableau assosiatif
+#declare -A tab=(["nom"]=foyem ["prenom"]=yvan ["tache"]=informaticien)
+#echo ${tab[@]}
+
+
+#matrice
+#declare -A matrice=([0:0]=1 [0:1]=2 [1:0]=3 [1:1]=4)
+#for i in `seq 0 1`
+#do
+#	for j in `seq 0 1`
+#	do
+#		echo -n  "${matrice[$i:$j]} "
+#	done
+#	echo
+#done
+  
+
+##function
+pariete(){
+if [ $(($1 % 2)) -eq 0 ]
+then 
+	echo "$1 est paire"
+else
+	echo "$1 est impaire"
+fi
+}
+
+read -p "entre un nombre " a
+echo "$(pariete $a)"
